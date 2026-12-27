@@ -1,7 +1,10 @@
+import { ArrowRight } from 'lucide-react';
 import { ABOUT_DATA } from '../data/portfolio';
 import { SpotlightCard } from '../components/SpotlightCard';
+import { useRouter } from '../lib/router';
 
 export function AboutPage() {
+  const { navigate } = useRouter();
   return (
     <div className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -79,6 +82,39 @@ export function AboutPage() {
                   <span className="text-[#00ff2b]">// </span>
                   {item}
                 </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Proof-Linked Skills Matrix */}
+          <div className="pt-6 border-t border-[#2e2e2e]">
+            <h2 className="font-mono text-base text-[#fafafa] mb-5">
+              // Proof-Linked Skills
+            </h2>
+            <div className="divide-y divide-[#2e2e2e] border-t border-b border-[#2e2e2e]">
+              {ABOUT_DATA.proofSkills.map((row) => (
+                <a
+                  key={row.category}
+                  href={`/work/${row.projectSlug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(`/work/${row.projectSlug}`);
+                  }}
+                  className="group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/[0.02] px-2 -mx-2 rounded-[6px] transition-colors"
+                >
+                  <div>
+                    <div className="font-mono text-sm text-[#fafafa] group-hover:text-[#00ff2b] transition-colors">
+                      {row.category}
+                    </div>
+                    <div className="font-mono text-xs text-[#999999] mt-0.5">
+                      {row.tools}
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#00ff2b] shrink-0">
+                    <span>{row.projectTitle}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </a>
               ))}
             </div>
           </div>

@@ -1,10 +1,13 @@
-import { ArrowLeft, Check, ExternalLink, Github } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ExternalLink, Github } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 import { useRouter } from '../lib/router';
 
 export function ProjectDetailPage({ slug }: { slug: string }) {
   const { navigate } = useRouter();
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const projectIndex = PROJECTS.findIndex((p) => p.slug === slug);
+  const project = projectIndex >= 0 ? PROJECTS[projectIndex] : undefined;
+  const nextProject =
+    projectIndex >= 0 ? PROJECTS[(projectIndex + 1) % PROJECTS.length] : undefined;
 
   if (!project) {
     return (
@@ -104,27 +107,43 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
         </ul>
       </section>
 
-      {/* Action Buttons */}
-      <div className="flex flex-wrap items-center gap-3 pt-6 border-t border-[#2e2e2e]">
-        <a
-          href={project.codeUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 bg-[#00ff2b] text-[#0a0a0a] font-mono text-sm font-medium px-5 py-2.5 rounded-[6px] hover:bg-[#00ff2b]/90 transition-colors"
-        >
-          <Github className="w-4 h-4" />
-          <span>View Code</span>
-        </a>
-
-        {project.demoUrl && (
+      {/* Action Buttons & Next Project */}
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#2e2e2e]">
+        <div className="flex flex-wrap items-center gap-3">
           <a
-            href={project.demoUrl}
+            href={project.codeUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 bg-[#121212] border border-[#2e2e2e] text-[#fafafa] font-mono text-sm px-5 py-2.5 rounded-[6px] hover:border-[#00ff2b] transition-colors"
+            className="inline-flex items-center gap-2 bg-[#00ff2b] text-[#0a0a0a] font-mono text-sm font-medium px-5 py-2.5 rounded-[6px] hover:bg-[#00ff2b]/90 transition-colors"
           >
-            <ExternalLink className="w-4 h-4" />
-            <span>Live Demo</span>
+            <Github className="w-4 h-4" />
+            <span>View Code</span>
+          </a>
+
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 bg-[#121212] border border-[#2e2e2e] text-[#fafafa] font-mono text-sm px-5 py-2.5 rounded-[6px] hover:border-[#00ff2b] transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>Live Demo</span>
+            </a>
+          )}
+        </div>
+
+        {nextProject && nextProject.slug !== project.slug && (
+          <a
+            href={`/work/${nextProject.slug}`}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(`/work/${nextProject.slug}`);
+            }}
+            className="group inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-[#999999] hover:text-[#00ff2b] transition-colors"
+          >
+            <span>Next: {nextProject.title}</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
         )}
       </div>

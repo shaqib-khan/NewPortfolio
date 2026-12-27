@@ -1,5 +1,5 @@
-import { useRef, useState, type MouseEvent } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { ArrowRight, ArrowUpRight, Globe } from 'lucide-react';
 import { PROFILE, PROJECTS } from '../data/portfolio';
 import { useRouter } from '../lib/router';
 import { ProjectCard } from '../components/ProjectCard';
@@ -8,6 +8,28 @@ export function HomePage() {
   const { navigate } = useRouter();
   const heroRef = useRef<HTMLElement | null>(null);
   const [gridPos, setGridPos] = useState({ x: 50, y: 50, active: false });
+  const [istTime, setIstTime] = useState(() =>
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    }).format(new Date())
+  );
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIstTime(
+        new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date())
+      );
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const handleHeroMouseMove = (e: MouseEvent<HTMLElement>) => {
     const el = heroRef.current;
@@ -91,6 +113,48 @@ export function HomePage() {
             >
               <span>Contact Me</span>
             </a>
+          </div>
+
+          {/* Live Terminal Status Bar */}
+          <div
+            className="mt-12 pt-6 border-t border-[#2e2e2e]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs reveal-apple"
+            style={{ animationDelay: '280ms' }}
+          >
+            <div className="flex flex-wrap items-center gap-3 text-[#999999]">
+              <span className="inline-flex items-center gap-2 text-[#fafafa]">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff2b] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00ff2b] shadow-[0_0_8px_#00ff2b]" />
+                </span>
+                ONLINE
+              </span>
+              <span className="text-[#2e2e2e]">|</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-[#00ff2b]" />
+                Lucknow, India · {istTime} IST
+              </span>
+            </div>
+
+            <div className="flex items-center gap-5">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[#999999] hover:text-[#00ff2b] transition-colors"
+              >
+                GitHub
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[#999999] hover:text-[#00ff2b] transition-colors"
+              >
+                LinkedIn
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

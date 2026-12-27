@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import {
+  Check,
   CheckCircle2,
+  Copy,
   Github,
   Linkedin,
   Mail,
@@ -15,6 +17,15 @@ export function ContactPage() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [toast, setToast] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText(PROFILE.email);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2500);
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -179,22 +190,47 @@ export function ContactPage() {
                 tiltStrength={2}
                 className="apple-glass apple-glass-rim rounded-[10px] border border-[#2e2e2e]/80 hover:border-[#00ff2b]/70"
               >
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="group flex items-center gap-4 p-4"
-                >
-                  <div className="w-10 h-10 rounded-[6px] bg-[#1f1f1f] border border-[#2e2e2e] flex items-center justify-center text-[#999999] group-hover:text-[#00ff2b] transition-colors">
-                    <Mail className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-mono text-sm text-[#fafafa] group-hover:text-[#00ff2b] transition-colors">
-                      Email
+                <div className="flex items-center justify-between gap-2 p-4">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="group flex items-center gap-4 min-w-0"
+                  >
+                    <div className="w-10 h-10 rounded-[6px] bg-[#1f1f1f] border border-[#2e2e2e] flex items-center justify-center text-[#999999] group-hover:text-[#00ff2b] transition-colors shrink-0">
+                      <Mail className="w-4 h-4" />
                     </div>
-                    <div className="font-mono text-xs text-[#999999]">
-                      {PROFILE.email}
+                    <div className="min-w-0">
+                      <div className="font-mono text-sm text-[#fafafa] group-hover:text-[#00ff2b] transition-colors">
+                        Email
+                      </div>
+                      <div className="font-mono text-xs text-[#999999] truncate">
+                        {PROFILE.email}
+                      </div>
                     </div>
-                  </div>
-                </a>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className={`shrink-0 inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-1.5 rounded-[6px] border transition-colors cursor-pointer ${
+                      copied
+                        ? 'border-[#00ff2b] bg-[#00ff2b]/15 text-[#00ff2b]'
+                        : 'border-[#2e2e2e] bg-[#1f1f1f] text-[#999999] hover:text-[#fafafa] hover:border-[#00ff2b]/60'
+                    }`}
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3 h-3" />
+                        <span>copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3" />
+                        <span>copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </SpotlightCard>
 
               <SpotlightCard

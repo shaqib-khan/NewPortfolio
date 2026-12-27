@@ -155,4 +155,24 @@ export const ABOUT_DATA = {
       period: '2024 – 2025',
     },
   ],
+  proofSkills: [
+    {
+      category: 'Full-Stack & Payments',
+      tools: 'React · Node.js · Express · MongoDB · Stripe',
+      projectTitle: 'BasketBee',
+      projectSlug: 'basketbee',
+    },
+    {
+      category: 'Real-Time & WebSockets',
+      tools: 'Synchronized Playback · Role-Based Auth · Live Chat',
+      projectTitle: 'SyncPlay',
+      projectSlug: 'syncplay',
+    },
+    {
+      category: 'Security & Sandboxing',
+      tools: 'Zero-Storage Sandbox · Assessment Engine · MERN',
+      projectTitle: 'Cyber Law Portal',
+      projectSlug: 'cyber-law-portal',
+    },
+  ],
 };
