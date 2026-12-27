@@ -2,7 +2,6 @@
 
 A modern, terminal-inspired developer portfolio built with **React**, **TypeScript**, **Vite**, and **Tailwind CSS**, blending a deep obsidian (`#0a0a0a`) + neon-green (`#00ff2b`) code-syntax aesthetic with Apple-style frosted glassmorphism and cursor-reactive motion.
 
-**Live Site:** [shaqib-khan-portfolio.netlify.app](https://shaqib-khan-portfolio.netlify.app)
 
 ---
 
