@@ -49,7 +49,7 @@ export function HomePage() {
         ref={heroRef}
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={() => setGridPos((prev) => ({ ...prev, active: false }))}
-        className="relative min-h-[80vh] flex items-center bg-grid border-b border-[#2e2e2e]/60 overflow-hidden"
+        className="relative min-h-[70vh] sm:min-h-[80vh] flex items-center bg-grid border-b border-[#2e2e2e]/60 overflow-hidden"
       >
         {/* Cursor-illuminated neon-green grid overlay */}
         <div
@@ -63,32 +63,32 @@ export function HomePage() {
           }}
         />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 py-20 w-full">
-          <p className="font-mono text-sm mb-5 reveal-apple">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 w-full">
+          <p className="font-mono text-xs sm:text-sm mb-4 sm:mb-5 reveal-apple">
             <span className="text-[#999999]">/* </span>
             <span className="text-[#00ff2b]">{PROFILE.eyebrow}</span>
             <span className="text-[#999999]"> */</span>
           </p>
 
           <h1
-            className="text-4xl sm:text-6xl font-bold tracking-[-0.025em] leading-[1.08] mb-6 max-w-3xl reveal-apple"
+            className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-[-0.025em] leading-[1.1] mb-5 sm:mb-6 max-w-3xl reveal-apple"
             style={{ animationDelay: '70ms' }}
           >
             <span className="text-[#fafafa] block">{PROFILE.heroHeadline}</span>
-            <span className="text-[#999999] block mt-1">
+            <span className="text-[#999999] block mt-1.5 sm:mt-1">
               {PROFILE.heroSubheadline}
             </span>
           </h1>
 
           <p
-            className="text-base sm:text-lg text-[#999999] max-w-2xl leading-relaxed mb-9 reveal-apple"
+            className="text-sm sm:text-lg text-[#999999] max-w-2xl leading-relaxed mb-7 sm:mb-9 reveal-apple"
             style={{ animationDelay: '140ms' }}
           >
             {PROFILE.heroBio}
           </p>
 
           <div
-            className="flex flex-wrap items-center gap-3 reveal-apple"
+            className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 reveal-apple"
             style={{ animationDelay: '210ms' }}
           >
             <a
@@ -97,7 +97,7 @@ export function HomePage() {
                 e.preventDefault();
                 navigate('/work');
               }}
-              className="btn-magnetic inline-flex items-center gap-2 bg-[#00ff2b] text-[#0a0a0a] font-mono text-sm font-medium px-5 py-2.5 rounded-[6px] hover:bg-[#00ff2b]/90 hover:-translate-y-0.5"
+              className="btn-magnetic inline-flex items-center justify-center gap-2 bg-[#00ff2b] text-[#0a0a0a] font-mono text-sm font-medium px-5 py-2.5 rounded-[6px] hover:bg-[#00ff2b]/90 hover:-translate-y-0.5"
             >
               <span>View Work</span>
               <ArrowRight className="w-4 h-4" />
@@ -109,7 +109,7 @@ export function HomePage() {
                 e.preventDefault();
                 navigate('/contact');
               }}
-              className="apple-glass inline-flex items-center gap-2 border border-[#2e2e2e] text-[#fafafa] font-mono text-sm px-5 py-2.5 rounded-[6px] hover:border-[#00ff2b]/70 transition-colors"
+              className="apple-glass inline-flex items-center justify-center gap-2 border border-[#2e2e2e] text-[#fafafa] font-mono text-sm px-5 py-2.5 rounded-[6px] hover:border-[#00ff2b]/70 transition-colors"
             >
               <span>Contact Me</span>
             </a>
@@ -160,7 +160,7 @@ export function HomePage() {
       </section>
 
       {/* Featured Work Section */}
-      <section className="max-w-5xl mx-auto px-5 sm:px-6 py-20">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
         <div className="flex items-center gap-4 mb-10 reveal-apple">
           <h2 className="font-mono text-sm sm:text-base text-[#fafafa] whitespace-nowrap">
             // Featured Work

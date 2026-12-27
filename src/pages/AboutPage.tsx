@@ -7,8 +7,8 @@ import { useRouter } from '../lib/router';
 export function AboutPage() {
   const { navigate } = useRouter();
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-20">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
         {/* Left Column */}
         <div className="lg:col-span-7 space-y-10">
           <div>
@@ -22,7 +22,7 @@ export function AboutPage() {
             </h1>
 
             {/* Compact Portrait Section under About heading */}
-            <div className="relative w-full max-w-[210px] mb-8">
+            <div className="relative w-full max-w-[190px] sm:max-w-[210px] mx-auto sm:mx-0 mb-8">
               <div
                 aria-hidden="true"
                 className="portrait-backlight pointer-events-none absolute -inset-4 rounded-[24px] bg-gradient-to-tr from-white/15 via-white/5 to-transparent blur-2xl"
@@ -115,12 +115,12 @@ export function AboutPage() {
           </div>
         </div>
 
-        {/* Right Sidebar */}
-        <aside className="lg:col-span-5 space-y-8">
+        {/* Right Sidebar (2-col on tablet, 1-col on mobile & desktop) */}
+        <aside className="lg:col-span-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-6 lg:gap-8 content-start">
           {/* Technical & Soft Skills */}
           <SpotlightCard
             tiltStrength={2}
-            className="apple-glass apple-glass-rim p-6 rounded-[10px] border border-[#2e2e2e]/80 hover:border-[#00ff2b]/50"
+            className="apple-glass apple-glass-rim p-5 sm:p-6 rounded-[10px] border border-[#2e2e2e]/80 hover:border-[#00ff2b]/50 md:col-span-2 lg:col-span-1"
           >
             <h2 className="font-mono text-sm mb-4">
               <span className="text-[#999999]">/* </span>

@@ -60,3 +60,4 @@ netlify deploy --prod --no-build --dir=dist
 - **Email:** shaqibkhan135@gmail.com
 - **GitHub:** [github.com/shaqib-khan](https://github.com/shaqib-khan)
 - **LinkedIn:** [linkedin.com/in/shaqib-khan](https://linkedin.com/in/shaqib-khan/)
+

@@ -31,7 +31,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-5 sm:px-6 py-16 sm:py-20">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
       <a
         href="/work"
         onClick={(e) => {
@@ -48,7 +48,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
         // {project.year}
       </div>
 
-      <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-[#fafafa] mb-5">
+      <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] text-[#fafafa] mb-5">
         {project.title}
       </h1>
 
@@ -108,7 +108,7 @@ export function ProjectDetailPage({ slug }: { slug: string }) {
       </section>
 
       {/* Action Buttons & Next Project */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#2e2e2e]">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4 pt-6 border-t border-[#2e2e2e]">
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={project.codeUrl}

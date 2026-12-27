@@ -23,7 +23,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           e.preventDefault();
           navigate(`/work/${project.slug}`);
         }}
-        className={`group flex flex-col justify-between p-6 h-full ${
+        className={`group flex flex-col justify-between p-5 sm:p-6 h-full ${
           featured ? 'md:p-7' : ''
         }`}
       >
@@ -77,7 +77,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
           )}
         </div>
 
-        <div className="pt-4 mt-5 border-t border-[#2e2e2e] flex items-center justify-between gap-3 font-mono text-xs">
+        <div className="pt-4 mt-5 border-t border-[#2e2e2e] flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
           <span className="text-[#00ff2b]">// {project.impact}</span>
           {project.demoUrl && (
             <span className="inline-flex items-center gap-1 text-[#999999] group-hover:text-[#fafafa] shrink-0">

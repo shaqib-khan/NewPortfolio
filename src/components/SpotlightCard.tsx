@@ -14,6 +14,7 @@ export function SpotlightCard({
   const cardRef = useRef<HTMLDivElement | null>(null);
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
     const el = cardRef.current;
     if (!el) return;
 
