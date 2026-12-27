@@ -18,9 +18,9 @@ export const PROFILE = {
   brandTag: '<Shaqib Khan />',
   eyebrow: 'Full-Stack Developer',
   heroHeadline: "Hi, I'm Shaqib.",
-  heroSubheadline: 'I build reliable digital systems',
+  heroSubheadline: 'Simplicity takes engineering.',
   heroBio:
-    'Full-Stack Developer with hands-on experience in the MERN stack, RESTful APIs, and database design—crafting scalable, user-centric solutions and expanding into AI.',
+    'I build full-stack applications with clean code and thoughtful design.',
   location: 'Indira Nagar, Lucknow, UP — India',
   email: 'shaqibkhan135@gmail.com',
   phone: '+91 8953077757',
