@@ -169,11 +169,11 @@ export function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PROJECTS.map((project, idx) => (
+          {PROJECTS.slice(0, 3).map((project, idx, arr) => (
             <ProjectCard
               key={project.slug}
               project={project}
-              featured={PROJECTS.length % 2 === 1 && idx === PROJECTS.length - 1}
+              featured={arr.length % 2 === 1 && idx === arr.length - 1}
             />
           ))}
         </div>
