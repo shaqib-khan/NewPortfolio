@@ -61,10 +61,9 @@ export function AboutPage() {
 
             <div className="space-y-4 text-base text-[#999999] leading-relaxed">
               <p>
-                I'm <span className="text-[#00ff2b] font-medium">Shaqib Khan</span>, a Full-Stack Developer and Computer Science undergraduate at Integral University, Lucknow. I specialize in building scalable, user-centric web applications with the MERN stack, RESTful APIs, and modern TypeScript tooling.
+                Hi, I'm <span className="text-[#00ff2b] font-medium">Shaqib Khan</span>, a final-year Computer Science Engineering student and passionate Full-Stack Developer specializing in the MERN stack. I enjoy turning ideas into responsive, user-friendly web applications that solve real-world problems.
               </p>
               <p>{ABOUT_DATA.paragraphs[1]}</p>
-              <p>{ABOUT_DATA.paragraphs[2]}</p>
             </div>
           </div>
 
@@ -73,16 +72,13 @@ export function AboutPage() {
             <h2 className="font-mono text-base text-[#fafafa] mb-5">
               // Philosophy
             </h2>
-            <div className="space-y-3">
-              {ABOUT_DATA.philosophy.map((item) => (
-                <div
-                  key={item}
-                  className="p-3.5 rounded-[6px] bg-[#121212] border border-[#2e2e2e] font-mono text-xs sm:text-sm text-[#fafafa]/90"
-                >
-                  <span className="text-[#00ff2b]">// </span>
-                  {item}
-                </div>
-              ))}
+            <div className="apple-glass apple-glass-rim p-5 rounded-[10px] border border-[#2e2e2e]/80 space-y-4">
+              <p className="text-sm sm:text-base text-[#999999] leading-relaxed">
+                {ABOUT_DATA.philosophyText}
+              </p>
+              <p className="font-mono text-xs sm:text-sm text-[#00ff2b]">
+                {ABOUT_DATA.philosophyQuote}
+              </p>
             </div>
           </div>
 
@@ -122,27 +118,40 @@ export function AboutPage() {
 
         {/* Right Sidebar */}
         <aside className="lg:col-span-5 space-y-8">
-          {/* Skills */}
+          {/* Technical & Soft Skills */}
           <SpotlightCard
             tiltStrength={2}
             className="apple-glass apple-glass-rim p-6 rounded-[10px] border border-[#2e2e2e]/80 hover:border-[#00ff2b]/50"
           >
             <h2 className="font-mono text-sm mb-4">
               <span className="text-[#999999]">/* </span>
-              <span className="text-[#00ff2b]">Skills</span>
+              <span className="text-[#00ff2b]">Technical Skills</span>
               <span className="text-[#999999]"> */</span>
             </h2>
-            <ul className="space-y-2.5">
-              {ABOUT_DATA.skills.map((skill) => (
+            <ul className="space-y-3">
+              {ABOUT_DATA.technicalSkills.map((skill) => (
                 <li
-                  key={skill}
-                  className="flex items-start gap-2.5 text-sm text-[#999999]"
+                  key={skill.label}
+                  className="text-xs sm:text-sm leading-relaxed"
                 >
-                  <span className="font-mono text-[#00ff2b] shrink-0">→</span>
-                  <span>{skill}</span>
+                  <span className="font-mono text-[#fafafa] font-medium">
+                    {skill.label}:
+                  </span>{' '}
+                  <span className="text-[#999999]">{skill.value}</span>
                 </li>
               ))}
             </ul>
+
+            <div className="mt-5 pt-4 border-t border-[#2e2e2e]">
+              <h3 className="font-mono text-xs mb-2">
+                <span className="text-[#999999]">/* </span>
+                <span className="text-[#00ff2b]">Soft Skills</span>
+                <span className="text-[#999999]"> */</span>
+              </h3>
+              <p className="text-xs sm:text-sm text-[#999999] leading-relaxed">
+                {ABOUT_DATA.softSkills}
+              </p>
+            </div>
           </SpotlightCard>
 
           {/* Stack */}
