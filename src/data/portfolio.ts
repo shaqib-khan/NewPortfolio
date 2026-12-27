@@ -184,8 +184,6 @@ export const ABOUT_DATA = {
     { label: 'Databases', value: 'MongoDB, MySQL, Mongoose' },
     { label: 'Tools & Platforms', value: 'Git, GitHub, VS Code, Postman, Vercel, Netlify' },
     { label: 'Data Science', value: 'Pandas, NumPy, Matplotlib, Seaborn' },
-    { label: 'Core Concepts', value: 'Data Structures & Algorithms, OOPs, DBMS, Computer Networks' },
-    { label: 'Currently Learning', value: 'Artificial Intelligence and Machine Learning' },
   ],
   softSkills:
     'Problem Solving • Teamwork • Communication • Adaptability • Time Management • Critical Thinking',
