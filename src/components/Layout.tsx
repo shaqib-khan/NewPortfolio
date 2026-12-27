@@ -1,0 +1,162 @@
+import { useState, type ReactNode } from 'react';
+import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
+import { useRouter } from '../lib/router';
+import { CursorEffects } from './CursorEffects';
+
+const NAV_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'Work', to: '/work' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
+];
+
+export function Layout({ children }: { children: ReactNode }) {
+  const { path, navigate } = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isActive = (to: string) => {
+    if (to === '/') return path === '/';
+    return path === to || path.startsWith(`${to}/`);
+  };
+
+  const handleNav = (to: string) => {
+    setMobileOpen(false);
+    navigate(to);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#0a0a0a] text-[#fafafa] relative">
+      <CursorEffects />
+      {/* Sticky Header */}
+      <header className="sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#2e2e2e]">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('/');
+            }}
+            className="font-mono text-sm sm:text-base font-semibold tracking-tight text-[#fafafa] hover:text-[#00ff2b] transition-colors"
+          >
+            {PROFILE.brandTag}
+          </a>
+
+          {/* Desktop Nav */}
+          <nav className="hidden sm:flex items-center gap-7">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.to);
+              return (
+                <a
+                  key={link.to}
+                  href={link.to}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(link.to);
+                  }}
+                  className={`font-mono text-sm transition-colors ${
+                    active
+                      ? 'text-[#00ff2b]'
+                      : 'text-[#999999] hover:text-[#fafafa]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            className="sm:hidden p-2 rounded-[6px] border border-[#2e2e2e] text-[#999999] hover:text-[#fafafa] hover:border-[#00ff2b]/60 transition-colors cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {/* Mobile Nav Drawer */}
+        {mobileOpen && (
+          <nav className="sm:hidden border-t border-[#2e2e2e] bg-[#0a0a0a] px-5 py-4 flex flex-col gap-3">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.to);
+              return (
+                <a
+                  key={link.to}
+                  href={link.to}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNav(link.to);
+                  }}
+                  className={`font-mono text-sm py-1 transition-colors ${
+                    active ? 'text-[#00ff2b]' : 'text-[#999999] hover:text-[#fafafa]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+        )}
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1">{children}</main>
+
+      {/* Footer */}
+      <footer className="border-t border-[#2e2e2e] bg-[#0a0a0a]">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="font-mono text-xs text-[#999999]">
+            // © 2026 {PROFILE.name}
+          </div>
+
+          <a
+            href="/styleguide"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('/styleguide');
+            }}
+            className={`font-mono text-xs transition-colors ${
+              path === '/styleguide'
+                ? 'text-[#00ff2b]'
+                : 'text-[#999999] hover:text-[#fafafa]'
+            }`}
+          >
+            Styleguide
+          </a>
+
+          <div className="flex items-center gap-4">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="text-[#999999] hover:text-[#00ff2b] transition-colors"
+            >
+              <Github className="w-4 h-4" />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="text-[#999999] hover:text-[#00ff2b] transition-colors"
+            >
+              <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email"
+              className="text-[#999999] hover:text-[#00ff2b] transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
