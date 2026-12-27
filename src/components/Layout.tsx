@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowUpRight, Github, Linkedin, Mail, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { useRouter } from '../lib/router';
@@ -14,6 +14,43 @@ const NAV_LINKS = [
 export function Layout({ children }: { children: ReactNode }) {
   const { path, navigate } = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [path]);
+
+  // Close mobile menu when tapping/clicking outside header, pressing Escape, or resizing to desktop
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleOutside = (e: MouseEvent | TouchEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMobileOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 640) setMobileOpen(false);
+    };
+
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside, { passive: true });
+    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileOpen]);
 
   const isActive = (to: string) => {
     if (to === '/') return path === '/';
@@ -29,7 +66,10 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-screen flex flex-col bg-[#0a0a0a] text-[#fafafa] relative">
       <CursorEffects />
       {/* Sticky Header */}
-      <header className="sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#2e2e2e]">
+      <header
+        ref={headerRef}
+        className="sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-[#2e2e2e]"
+      >
         <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
           <a
             href="/"
@@ -112,6 +152,7 @@ export function Layout({ children }: { children: ReactNode }) {
               href="/resume.pdf"
               target="_blank"
               rel="noreferrer"
+              onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex items-center justify-center gap-1.5 bg-[#00ff2b] text-[#0a0a0a] font-mono text-sm font-semibold px-4 py-2 rounded-[6px] hover:bg-[#00ff2b]/90"
             >
               <span>Resume</span>
