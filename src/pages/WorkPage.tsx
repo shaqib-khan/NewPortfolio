@@ -30,7 +30,7 @@ export function WorkPage() {
           <ProjectCard
             key={project.slug}
             project={project}
-            featured={idx === PROJECTS.length - 1}
+            featured={PROJECTS.length % 2 === 1 && idx === PROJECTS.length - 1}
           />
         ))}
       </div>

@@ -101,6 +101,72 @@ export const PROJECTS: Project[] = [
     ],
     codeUrl: 'https://github.com/shaqib-khan',
   },
+  {
+    slug: 'ai-content-pipeline',
+    title: 'AI Content Pipeline',
+    shortDescription:
+      'Automated YouTube Shorts clipping pipeline for Facts, Science & History powered by Groq LLM, Faster-Whisper, and GitHub Actions.',
+    fullDescription:
+      'An end-to-end automated Python pipeline that discovers, transcribes, clips, and prepares short-form educational videos across Facts, Science, and History. Integrates Groq inference (openai/gpt-oss-20b) with Faster-Whisper transcription fallback, local caching, history tracking, and scheduled GitHub Actions workflows.',
+    stack: ['Python', 'Groq AI', 'Faster-Whisper', 'GitHub Actions'],
+    impact: 'Automated end-to-end AI Shorts clipping & upload pipeline',
+    year: '2025',
+    challenges: [
+      'Optimizing Groq API quota usage across automated batch runs with intelligent local caching.',
+      'Ensuring reliable speech-to-text transcription using Faster-Whisper as a resilient fallback.',
+      'Managing history and cache directories cleanly inside automated GitHub Actions workflows.',
+    ],
+    features: [
+      'Automated Facts, Science & History YouTube Shorts clipping pipeline',
+      'Groq LLM (openai/gpt-oss-20b) highlight extraction with quota optimization',
+      'Faster-Whisper fallback transcription and persistent history/cache tracking',
+      'Scheduled CI/CD automation via GitHub Actions',
+    ],
+    codeUrl: 'https://github.com/shaqib-khan/facts-shorts-bot',
+  },
+  {
+    slug: 'chatbot-portfolio',
+    title: 'Chatbot Portfolio',
+    shortDescription:
+      'Interactive messaging-app style portfolio where visitors chat with a bot to explore skills, projects, and experience.',
+    fullDescription:
+      'A modern, interactive portfolio website designed as a real-time messaging interface where recruiters and visitors can chat directly with a conversational bot to learn about my skills, projects, and engineering experience.',
+    stack: ['HTML/CSS', 'JavaScript', 'Conversational UI', 'Netlify'],
+    impact: 'Conversational chat-first portfolio experience',
+    year: '2025',
+    challenges: [
+      'Designing a chat interface that feels as responsive and natural as a modern messaging app.',
+      'Structuring bot responses so visitors can quickly jump to projects, skills, and contact info.',
+    ],
+    features: [
+      'Real-time messaging-app UI with interactive bot replies',
+      'Instant Q&A for skills, projects, and background',
+      'Deployed live on Netlify with custom redirect configuration',
+    ],
+    codeUrl: 'https://github.com/shaqib-khan/ChatBot-Portfolio',
+    demoUrl: 'https://portfoliochatbotshaqib.netlify.app/',
+  },
+  {
+    slug: 'smart-home-automation',
+    title: 'NEXUS: Smart Home Automation',
+    shortDescription:
+      'Futuristic full-stack smart home automation platform with dedicated client/server architecture for device control.',
+    fullDescription:
+      'NEXUS is a full-stack Smart Home Automation System built with a modular client-server architecture to monitor and control connected home appliances, lighting, and automation workflows through a futuristic dashboard.',
+    stack: ['React', 'Node.js', 'Express.js', 'IoT UI'],
+    impact: 'Modular client-server smart home control dashboard',
+    year: '2025',
+    challenges: [
+      'Structuring a clean client-server separation for responsive device state updates.',
+      'Designing a futuristic, intuitive control interface for multiple smart home zones.',
+    ],
+    features: [
+      'Full-stack client and server architecture for smart home management',
+      'Futuristic NEXUS dashboard for real-time appliance & room controls',
+      'Deployed live preview with GitHub Pages integration',
+    ],
+    codeUrl: 'https://github.com/shaqib-khan/Smart-Home-Automation',
+  },
 ];
 
 export const ABOUT_DATA = {
