@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { ABOUT_DATA } from '../data/portfolio';
 import { SpotlightCard } from '../components/SpotlightCard';
+import { TechIcon } from '../components/TechIcon';
 import { useRouter } from '../lib/router';
 
 export function AboutPage() {
@@ -126,16 +127,26 @@ export function AboutPage() {
               <span className="text-[#00ff2b]">Technical Skills</span>
               <span className="text-[#999999]"> */</span>
             </h2>
-            <ul className="space-y-3">
+            <ul className="space-y-4">
               {ABOUT_DATA.technicalSkills.map((skill) => (
-                <li
-                  key={skill.label}
-                  className="text-xs sm:text-sm leading-relaxed"
-                >
-                  <span className="font-mono text-[#fafafa] font-medium">
-                    {skill.label}:
-                  </span>{' '}
-                  <span className="text-[#999999]">{skill.value}</span>
+                <li key={skill.label}>
+                  <div className="font-mono text-xs text-[#fafafa] font-medium mb-1.5">
+                    {skill.label}
+                  </div>
+                  <div className="flex flex-wrap gap-x-3.5 gap-y-1.5">
+                    {skill.value.split(',').map((raw) => {
+                      const item = raw.trim();
+                      return (
+                        <span
+                          key={item}
+                          className="inline-flex items-center gap-1.5 text-xs text-[#999999]"
+                        >
+                          <TechIcon name={item} />
+                          <span>{item}</span>
+                        </span>
+                      );
+                    })}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -166,9 +177,10 @@ export function AboutPage() {
               {ABOUT_DATA.stack.map((item) => (
                 <span
                   key={item}
-                  className="font-mono text-xs px-2.5 py-1 rounded-[6px] bg-[#262626] text-[#fafafa]"
+                  className="inline-flex items-center gap-2 font-mono text-xs px-2.5 py-1.5 rounded-[6px] bg-[#262626]/90 border border-[#2e2e2e] text-[#fafafa]"
                 >
-                  {item}
+                  <TechIcon name={item} />
+                  <span>{item}</span>
                 </span>
               ))}
             </div>
