@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Github, Linkedin, Mail, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { useRouter } from '../lib/router';
 import { CursorEffects } from './CursorEffects';
@@ -64,6 +64,16 @@ export function Layout({ children }: { children: ReactNode }) {
                 </a>
               );
             })}
+
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-magnetic inline-flex items-center gap-1.5 bg-[#00ff2b] text-[#0a0a0a] font-mono text-xs font-semibold px-3.5 py-1.5 rounded-[6px] hover:bg-[#00ff2b]/90 hover:-translate-y-0.5"
+            >
+              <span>Resume</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </nav>
 
           {/* Mobile Menu Toggle */}
@@ -98,6 +108,15 @@ export function Layout({ children }: { children: ReactNode }) {
                 </a>
               );
             })}
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 inline-flex items-center justify-center gap-1.5 bg-[#00ff2b] text-[#0a0a0a] font-mono text-sm font-semibold px-4 py-2 rounded-[6px] hover:bg-[#00ff2b]/90"
+            >
+              <span>Resume</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </nav>
         )}
       </header>
