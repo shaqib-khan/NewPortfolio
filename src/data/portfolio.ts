@@ -15,9 +15,9 @@ export interface Project {
 export const PROFILE = {
   name: 'Shaqib Khan',
   firstName: 'Shaqib',
-  brandTag: '<Shaqib Khan />',
+  brandTag: '<shaqib />',
   eyebrow: 'Full-Stack Developer',
-  heroHeadline: "Hi, I'm Shaqib.",
+  heroHeadline: 'Shaqib Khan.',
   heroSubheadline: 'Simplicity takes engineering.',
   heroBio:
     'I build full-stack applications with clean code and thoughtful design.',
@@ -171,8 +171,8 @@ export const PROJECTS: Project[] = [
 
 export const ABOUT_DATA = {
   paragraphs: [
-    "Hi, I'm Shaqib Khan, a final-year Computer Science Engineering student and passionate Full-Stack Developer specializing in the MERN stack. I enjoy turning ideas into responsive, user-friendly web applications that solve real-world problems.",
-    "I'm currently exploring Artificial Intelligence and continuously improving my development and problem-solving skills. I'm always eager to learn new technologies, collaborate on meaningful projects, and grow as a Software Engineer.",
+    'As a full-stack developer, I’m drawn to the decisions behind a seamless experience. How quickly a page responds, how efficiently data moves, and how naturally someone navigates an application are details I genuinely care about.',
+    'I enjoy working across the stack, from crafting interfaces to designing backend logic. I’m constantly exploring better ways to build, learning from the problems I encounter, and discovering how emerging technologies like AI can improve the software I create.',
   ],
   philosophyText:
     'I believe great software starts with understanding real problems. I focus on writing clean, maintainable code, creating intuitive user experiences, and continuously learning new technologies. Every project is an opportunity to improve, experiment, and build something meaningful.',
@@ -205,21 +205,16 @@ export const ABOUT_DATA = {
     'NumPy',
     'Git & GitHub',
   ],
-  experience: [
+  education: [
     {
-      role: 'Python Data Science Intern',
-      org: 'EtrainIndia',
-      period: 'Jun. 2025 – Jul. 2025',
-    },
-    {
-      role: 'B.Tech in Computer Science',
-      org: 'Integral University, Lucknow',
+      degree: 'Bachelor of Technology in Computer Science',
+      school: 'Integral University, Lucknow, UP',
       period: 'Oct. 2023 – Present',
     },
     {
-      role: 'Volunteer, Fiesta & Hackathon Participant',
-      org: 'Integral University / IET Lucknow',
-      period: '2024 – 2025',
+      degree: 'Intermediate – PCM with CS',
+      school: 'Rani Laxmi Bai Sr. Sec. School, Lucknow, UP',
+      period: 'April 2023',
     },
   ],
   proofSkills: [

@@ -131,21 +131,6 @@ export function Layout({ children }: { children: ReactNode }) {
             // © 2026 {PROFILE.name}
           </div>
 
-          <a
-            href="/styleguide"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNav('/styleguide');
-            }}
-            className={`font-mono text-xs transition-colors ${
-              path === '/styleguide'
-                ? 'text-[#00ff2b]'
-                : 'text-[#999999] hover:text-[#fafafa]'
-            }`}
-          >
-            Styleguide
-          </a>
-
           <div className="flex items-center gap-4">
             <a
               href={PROFILE.github}

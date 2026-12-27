@@ -60,9 +60,7 @@ export function AboutPage() {
             </div>
 
             <div className="space-y-4 text-base text-[#999999] leading-relaxed">
-              <p>
-                Hi, I'm <span className="text-[#00ff2b] font-medium">Shaqib Khan</span>, a final-year Computer Science Engineering student and passionate Full-Stack Developer specializing in the MERN stack. I enjoy turning ideas into responsive, user-friendly web applications that solve real-world problems.
-              </p>
+              <p>{ABOUT_DATA.paragraphs[0]}</p>
               <p>{ABOUT_DATA.paragraphs[1]}</p>
             </div>
           </div>
@@ -176,30 +174,30 @@ export function AboutPage() {
             </div>
           </SpotlightCard>
 
-          {/* Experience */}
+          {/* Education */}
           <SpotlightCard
             tiltStrength={2}
             className="apple-glass apple-glass-rim p-6 rounded-[10px] border border-[#2e2e2e]/80 hover:border-[#00ff2b]/50"
           >
             <h2 className="font-mono text-sm mb-4">
               <span className="text-[#999999]">/* </span>
-              <span className="text-[#00ff2b]">Experience</span>
+              <span className="text-[#00ff2b]">Education</span>
               <span className="text-[#999999]"> */</span>
             </h2>
             <div className="space-y-4">
-              {ABOUT_DATA.experience.map((exp) => (
+              {ABOUT_DATA.education.map((edu) => (
                 <div
-                  key={exp.role}
+                  key={edu.degree}
                   className="pb-3 border-b border-[#2e2e2e] last:border-b-0 last:pb-0"
                 >
                   <div className="text-sm font-medium text-[#fafafa]">
-                    {exp.role}
+                    {edu.degree}
                   </div>
                   <div className="font-mono text-xs text-[#999999] mt-0.5">
-                    {exp.org}
+                    {edu.school}
                   </div>
                   <div className="font-mono text-[11px] text-[#00ff2b] mt-1">
-                    {exp.period}
+                    {edu.period}
                   </div>
                 </div>
               ))}

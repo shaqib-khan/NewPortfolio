@@ -5,7 +5,6 @@ import { WorkPage } from './pages/WorkPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
-import { StyleguidePage } from './pages/StyleguidePage';
 
 function PageView() {
   const { path } = useRouter();
@@ -20,8 +19,6 @@ function PageView() {
     content = <AboutPage />;
   } else if (path === '/contact') {
     content = <ContactPage />;
-  } else if (path === '/styleguide') {
-    content = <StyleguidePage />;
   } else {
     content = <HomePage />;
   }
