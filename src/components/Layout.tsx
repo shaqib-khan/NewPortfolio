@@ -5,10 +5,9 @@ import { useRouter } from '../lib/router';
 import { CursorEffects } from './CursorEffects';
 
 const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'Work', to: '/work' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Work', to: '#projects' },
+  { label: 'Experience', to: '#experience' },
+  { label: 'About', to: '#about' },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -53,8 +52,8 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [mobileOpen]);
 
   const isActive = (to: string) => {
-    if (to === '/') return path === '/';
-    return path === to || path.startsWith(`${to}/`);
+    if (to === '#projects') return path.startsWith('/work/');
+    return false;
   };
 
   const handleNav = (to: string) => {
@@ -72,10 +71,10 @@ export function Layout({ children }: { children: ReactNode }) {
       >
         <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
           <a
-            href="/"
+            href="#home"
             onClick={(e) => {
               e.preventDefault();
-              handleNav('/');
+              handleNav('#home');
             }}
             className="font-mono text-sm sm:text-base font-semibold tracking-tight text-[#fafafa] hover:text-[#00ff2b] transition-colors"
           >

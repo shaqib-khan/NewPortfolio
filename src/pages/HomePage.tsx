@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Globe } from 'lucide-react';
-import { PROFILE, PROJECTS } from '../data/portfolio';
+import { PROFILE } from '../data/portfolio';
 import { useRouter } from '../lib/router';
-import { ProjectCard } from '../components/ProjectCard';
+import { ProjectsShowcase } from '../components/ProjectsShowcase';
+import { ExperienceSection } from '../components/ExperienceSection';
+import { AboutPage } from './AboutPage';
+import { ContactPage } from './ContactPage';
 
 export function HomePage() {
   const { navigate } = useRouter();
@@ -46,6 +49,7 @@ export function HomePage() {
     <div>
       {/* Hero Section with Interactive 50px Engineering Grid */}
       <section
+        id="home"
         ref={heroRef}
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={() => setGridPos((prev) => ({ ...prev, active: false }))}
@@ -92,10 +96,10 @@ export function HomePage() {
             style={{ animationDelay: '210ms' }}
           >
             <a
-              href="/work"
+              href="#projects"
               onClick={(e) => {
                 e.preventDefault();
-                navigate('/work');
+                navigate('#projects');
               }}
               className="btn-magnetic inline-flex items-center justify-center gap-2 bg-[#00ff2b] text-[#0a0a0a] font-mono text-sm font-medium px-5 py-2.5 rounded-[6px] hover:bg-[#00ff2b]/90 hover:-translate-y-0.5"
             >
@@ -104,10 +108,10 @@ export function HomePage() {
             </a>
 
             <a
-              href="/contact"
+              href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                navigate('/contact');
+                navigate('#contact');
               }}
               className="apple-glass inline-flex items-center justify-center gap-2 border border-[#2e2e2e] text-[#fafafa] font-mono text-sm px-5 py-2.5 rounded-[6px] hover:border-[#00ff2b]/70 transition-colors"
             >
@@ -159,24 +163,22 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured Work Section */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div className="flex items-center gap-4 mb-10 reveal-apple">
-          <h2 className="font-mono text-sm sm:text-base text-[#fafafa] whitespace-nowrap">
-            // Featured Work
-          </h2>
-          <div className="h-px flex-1 bg-[#2e2e2e]" />
-        </div>
+      {/* Editorial Projects Showcase */}
+      <ProjectsShowcase />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PROJECTS.slice(0, 3).map((project, idx, arr) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              featured={arr.length % 2 === 1 && idx === arr.length - 1}
-            />
-          ))}
-        </div>
+      {/* Experience Section */}
+      <section id="experience" className="border-t border-[#2e2e2e]">
+        <ExperienceSection />
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="border-t border-[#2e2e2e]">
+        <AboutPage />
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="border-t border-[#2e2e2e]">
+        <ContactPage />
       </section>
     </div>
   );

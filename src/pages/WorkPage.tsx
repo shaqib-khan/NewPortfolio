@@ -1,10 +1,9 @@
-import { PROJECTS } from '../data/portfolio';
-import { ProjectCard } from '../components/ProjectCard';
+import { ProjectsShowcase } from '../components/ProjectsShowcase';
 
 export function WorkPage() {
   return (
-    <div className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-20">
-      <div className="mb-12">
+    <div>
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 py-16 sm:py-20">
         <p className="font-mono text-sm mb-3">
           <span className="text-[#999999]">/* </span>
           <span className="text-[#00ff2b]">Selected Builds</span>
@@ -18,23 +17,7 @@ export function WorkPage() {
         </p>
       </div>
 
-      <div className="flex items-center gap-4 mb-8">
-        <h2 className="font-mono text-sm text-[#fafafa] whitespace-nowrap">
-          // Projects
-        </h2>
-        <div className="h-px flex-1 bg-[#2e2e2e]" />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {PROJECTS.map((project, idx) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            featured={PROJECTS.length % 2 === 1 && idx === PROJECTS.length - 1}
-          />
-        ))}
-      </div>
+      <ProjectsShowcase />
     </div>
   );
 }
-
