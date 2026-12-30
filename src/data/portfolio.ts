@@ -388,7 +388,8 @@ export interface ExperienceItem {
   role: string;
   company: string;
   period: string;
-  highlights: string[];
+  summary: string;
+  contributions: { label: string; detail: string }[];
   tools: string[];
 }
 
@@ -408,10 +409,24 @@ export const EXPERIENCE_DATA: {
       role: 'Python Data Science Intern',
       company: 'EtrainIndia',
       period: 'Jun. 2025 – Jul. 2025',
-      highlights: [
-        'Collaborated in a 5-member team to analyze e-commerce sales data using Python, Pandas, NumPy, Matplotlib, and Seaborn.',
-        'Applied 5 data analysis techniques—EDA, customer segmentation, correlation analysis, and visualization—to identify sales trends.',
-        'Presented data-driven insights across 4 key areas: product performance, discount effectiveness, customer behavior, and seasonal trends to support business decisions.',
+      summary:
+        'Spent two months working alongside four teammates to turn raw e-commerce sales records into clear, visual stories that could guide merchandising and pricing decisions.',
+      contributions: [
+        {
+          label: 'Pattern Discovery',
+          detail:
+            'Explored sales datasets through exploratory data analysis, correlation checks, and customer segmentation to surface underlying buying patterns.',
+        },
+        {
+          label: 'Visual Storytelling',
+          detail:
+            'Built clean Matplotlib and Seaborn charts translating multi-dimensional sales metrics into readable trend breakdowns.',
+        },
+        {
+          label: 'Business Insights',
+          detail:
+            'Synthesized findings around product performance, discount impact, customer behavior, and seasonal shifts for team review.',
+        },
       ],
       tools: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     },
@@ -422,14 +437,14 @@ export const EXPERIENCE_DATA: {
       organization: 'Institute of Engineering and Technology, Lucknow',
       period: 'Aug. 2024',
       description:
-        'Attended a 6-hour hackathon to gain exposure to emerging technologies and real-world problem-solving.',
+        'Built under a 6-hour sprint format—rapidly prototyping ideas and collaborating on practical technical problem-solving.',
     },
     {
       title: 'Volunteer, Fiesta',
       organization: 'Integral University, Lucknow',
       period: 'Feb. 2025',
       description:
-        'Managed the planning and execution of multiple events while coordinating team responsibilities, logistics, and on-ground activities.',
+        'Helped coordinate university-wide festival events, aligning schedules, logistics, and on-ground volunteer teams.',
     },
   ],
 };
